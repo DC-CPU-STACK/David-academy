@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Exam Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    background: #0a1a2f;
+    color: white;
+    height: 100vh;
+    padding: 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    margin: 5px 0;
+}
+
+.sidebar a:hover {
+    background: #1e3c72;
+}
+
+.main {
+    flex: 1;
+    padding: 20px;
+    background: #f4f6f9;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+.quick-links {
+    margin-top: 20px;
+}
+
+.quick-links h2 {
+    background: #2c3e94;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.box h3 {
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    
+ <!-- Image under Online -->
+        <img src="PICS.PNG" alt="Student Image" width="80"><div class="student-info"><h3 id="studentName">David Adebiyi</h3></div>
+
+    <!-- Online Section -->
+    <div class="online-section">
+        <p>Online</p>
+    </div>
+    <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+    <a href="#" onclick="showSection('exams')">CBT Exams</a>
+</div>
+
+<div class="main">
+
+    <div id="dashboard" class="card">
+        <h2>Dashboard</h2>
+        <div class="quick-links">
+    <h2>QUICK NAVIGATION LINKS</h2>
+
+    <div class="grid">
+
+
+        <div class="box">
+            <h3>VIEW SCHEME OF WORK</h3>
+            <p>Click here to view scheme of work.</p>
+             <a href="GG.html">
+          <button>view</button>
+             </a>
+        </div>
+ 
+        <div class="box">
+            <h3>DOWNLOAD E-BOOKS</h3>
+            <p>Download study materials.</p>
+        </div>
+
+        <div class="box">
+            <h3>CHECK RESULT</h3>
+            <p>Check your result.</p>
+            <a href="GG.html">
+          <button>Check Result</button>
+             </a>
+        </div>
+
+        <div class="box">
+            <h3>CBT PERFORMANCE</h3>
+            <p>Check exam performance.</p>
+        </div>
+      
+    </div>
+</div>
+    </div>
+
+    <div id="exams" class="card hidden">
+        <h2>List of Exams</h2>
+        <p onclick="startExam('math')" style="cursor:pointer;color:black;">Web Development</p>
+        <p onclick="startExam('app development')" style="cursor:pointer;color:black;">App Development</p>
+    </div>
+
+    <!-- Mathematics Exam -->
+    <div id="math" class="card hidden">
+        <h2>web Development Exam </h2>
+
+        <form onsubmit="submitExam(event, 'mathResult')">
+            <p>1. what is the full meaning of HTML</p>
+            <input type="radio" name="q1" value="a"> HYPER TEAM MARKUP LANGUAGES<br>
+            <input type="radio" name="q2" value="b"> HYPER TEXT MARKUP LANGUAGES<br>
+ <input type="radio" name="q3" value="C">NONE OF THE ABOVE<br>
+ <input type="radio" name="q4" value="D"> THE ANSWER IS NOT THERE<br>
+
+            <button type="submit">Submit</button>
+             <p>2. Who is the father of programming</p>
+            <input type="radio" name="q1" value="a"> Charles Babbage<br>
+            <input type="radio" name="q1" value="b"> charles Babage<br><br>
+
+            <button type="submit">Submit</button>
+            
+        </form>
+
+        <h3 id="mathResult"></h3>
+    </div>
+
+    <!-- English Exam -->
+    <div id="english" class="card hidden">
+        <h2>English Exam</h2>
+
+        <form onsubmit="submitExam(event, 'engResult')">
+            <p>1. Choose correct word:</p>
+            <input type="radio" name="q1" value="a"> Go<br>
+            <input type="radio" name="q1" value="b"> Goes<br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <h3 id="engResult"></h3>
+    </div>
+
+</div>
+
+<script>
+function showSection(section) {
+    document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+    document.getElementById(section).classList.remove('hidden');
+}
+
+function startExam(subject) {
+    document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+    document.getElementById(subject).classList.remove('hidden');
+}
+
+function submitExam(e, resultId) {
+    e.preventDefault();
+
+    let score = 0;
+    if (document.querySelector('input[name="q1"]:checked')?.value === "b") score++;
+
+    document.getElementById(resultId).innerText = "Score: " + score;
+}
+</script>
+
+</body>
+</html>

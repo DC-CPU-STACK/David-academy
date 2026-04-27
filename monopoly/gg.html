@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exam Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding-top: 50px;
+}
+
+.box {
+    width: 320px;
+    margin: auto;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Check Result</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <input type="text" id="exam" placeholder="Enter exam name">
+
+    <button onclick="goToResult()">Check Result</button>
+</div>
+
+<script>
+function goToResult() {
+    let name = document.getElementById("name").value;
+    let exam = document.getElementById("exam").value;
+
+    // send data to next page
+    window.location.href = "new.html?name=" + name + "&exam=" + exam;
+}
+</script>
+
+</body>
+</html>

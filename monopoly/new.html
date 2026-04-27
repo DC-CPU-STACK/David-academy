@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Result Page</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding-top: 30px;
+}
+.result-box {
+    width: 400px;
+    margin: auto;
+    text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Student Result</h2>
+
+<div class="result-box" id="result"></div>
+
+<script>
+// get data from URL
+const params = new URLSearchParams(window.location.search);
+let name = params.get("name");
+let exam = params.get("exam");
+
+// sample exam answers
+let questions = [
+    { q: "2 + 2", picked: "A. 3", correct: "B. 4" },
+    { q: "Capital of Nigeria", picked: "C. Lagos", correct: "B. Abuja" },
+    { q: "HTML used for", picked: "A. Cooking", correct: "B. Web Design" }
+];
+
+let output = "<h3>Name: " + name + "</h3>";
+output += "<h3>Exam: " + exam + "</h3><hr>";
+
+for (let i = 0; i < questions.length; i++) {
+    output += "<p><b>" + questions[i].q + "</b><br>";
+    output += "Your Answer: " + questions[i].picked + "<br>";
+    output += "Correct Answer: " + questions[i].correct + "</p><hr>";
+}
+
+document.getElementById("result").innerHTML = output;
+</script>
+
+</body>
+</html>
